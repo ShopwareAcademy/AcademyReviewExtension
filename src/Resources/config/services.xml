@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <!-- Entity Extension -->
+        <service id="AcademyReviewExtension\Core\Content\Review\ReviewExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <!-- Image Mapping Definition -->
+        <service id="AcademyReviewExtension\Core\Content\Review\ReviewImageDefinition">
+            <tag name="shopware.entity.definition" entity="academy_review_image"/>
+        </service>
+
+        <!-- Video Mapping Definition -->
+        <service id="AcademyReviewExtension\Core\Content\Review\ReviewVideoDefinition">
+            <tag name="shopware.entity.definition" entity="academy_review_video"/>
+        </service>
+
+        <!-- Review Media Service -->
+        <service id="AcademyReviewExtension\Service\ReviewMediaService">
+            <argument type="service" id="academy_review_image.repository"/>
+            <argument type="service" id="academy_review_video.repository"/>
+        </service>
+
+        <!-- Review Form Subscriber -->
+        <service id="AcademyReviewExtension\Subscriber\ReviewFormSubscriber">
+            <argument type="service" id="AcademyReviewExtension\Service\ReviewMediaService"/>
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
+            <argument type="service" id="request_stack"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+    </services>
+</container> 

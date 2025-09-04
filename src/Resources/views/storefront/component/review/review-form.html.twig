@@ -1,0 +1,43 @@
+{% sw_extends '@Storefront/storefront/component/review/review-form.html.twig' %}
+
+{% block component_review_form_content %}
+    {{ parent() }}
+    
+    {# Image Upload Section #}
+    {% block component_review_form_images %}
+        <div class="form-group mb-3">
+            <label for="reviewImages" class="form-label">
+                {{ "review.form.images"|trans|sw_sanitize }}
+                <span class="text-muted">({{ "review.form.images.hint"|trans|sw_sanitize }})</span>
+            </label>
+            <input type="file" 
+                   class="form-control" 
+                   id="reviewImages" 
+                   name="reviewImages[]" 
+                   multiple 
+                   accept="image/*">
+            <div class="form-text">
+                {{ "review.form.images.help"|trans|sw_sanitize }}
+            </div>
+        </div>
+    {% endblock %}
+
+    {# Video Upload Section #}
+    {% block component_review_form_videos %}
+        <div class="form-group mb-3">
+            <label for="reviewVideos" class="form-label">
+                {{ "review.form.videos"|trans|sw_sanitize }}
+                <span class="text-muted">({{ "review.form.videos.hint"|trans|sw_sanitize }})</span>
+            </label>
+            <input type="file" 
+                   class="form-control" 
+                   id="reviewVideos" 
+                   name="reviewVideos[]" 
+                   multiple 
+                   accept="video/*">
+            <div class="form-text">
+                {{ "review.form.videos.help"|trans|sw_sanitize }}
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %} 

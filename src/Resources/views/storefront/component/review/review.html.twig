@@ -1,0 +1,56 @@
+{% sw_extends '@Storefront/storefront/component/review/review.html.twig' %}
+
+{% block component_review_item_content %}
+    {{ parent() }}
+    
+    {% block component_review_item_media %}
+        {% if review.extensions.images is defined and review.extensions.images|length > 0 %}
+            <div class="review-images mt-3">
+                <h6>{{ "review.media.images"|trans|sw_sanitize }}</h6>
+                <div class="row">
+                    {% for image in review.extensions.images %}
+                        <div class="col-md-3 col-sm-4 col-6 mb-2">
+                            <img src="{{ image.url }}" 
+                                 alt="{{ image.alt }}" 
+                                 class="img-fluid rounded cursor-pointer"
+                                 data-bs-toggle="modal" 
+                                 data-bs-target="#imageModal{{ loop.index }}"
+                                 loading="lazy">
+                        </div>
+                        
+                        {# Modal for full size image #}
+                        <div class="modal fade" id="imageModal{{ loop.index }}" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">{{ "review.media.image"|trans|sw_sanitize }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        <img src="{{ image.url }}" alt="{{ image.alt }}" class="img-fluid">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        {% if review.extensions.videos is defined and review.extensions.videos|length > 0 %}
+            <div class="review-videos mt-3">
+                <h6>{{ "review.media.videos"|trans|sw_sanitize }}</h6>
+                <div class="row">
+                    {% for video in review.extensions.videos %}
+                        <div class="col-md-6 col-12 mb-2">
+                            <video controls class="w-100 rounded" preload="metadata">
+                                <source src="{{ video.url }}" type="{{ video.mimeType }}">
+                                {{ "review.media.video.unsupported"|trans|sw_sanitize }}
+                            </video>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endblock %}
+{% endblock %} 

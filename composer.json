@@ -1,0 +1,21 @@
+{
+  "name": "academy/review-extension",
+  "description": "Extension for product reviews with additional functionality.",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "require": {
+    "shopware/core": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "AcademyReviewExtension\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "AcademyReviewExtension\\AcademyReviewExtension",
+    "label": {
+      "en-GB": "Academy Review Extension",
+      "de-DE": "Academy Review Erweiterung"
+    }
+  }
+} 

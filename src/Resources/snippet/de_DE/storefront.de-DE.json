@@ -1,0 +1,18 @@
+{
+    "review": {
+        "form": {
+            "images": "Bilder",
+            "images.hint": "optional",
+            "images.help": "Laden Sie bis zu 5 Bilder hoch (max. 5MB pro Bild). Unterstützte Formate: JPEG, PNG, GIF, WebP",
+            "videos": "Videos", 
+            "videos.hint": "optional",
+            "videos.help": "Laden Sie bis zu 3 Videos hoch (max. 50MB pro Video). Unterstützte Formate: MP4, WebM, OGG, AVI, MOV"
+        },
+        "media": {
+            "images": "Bilder",
+            "videos": "Videos",
+            "image": "Bild",
+            "video.unsupported": "Ihr Browser unterstützt das Video-Tag nicht."
+        }
+    }
+} 
