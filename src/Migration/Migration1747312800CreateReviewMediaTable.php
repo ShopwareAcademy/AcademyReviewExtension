@@ -3,6 +3,7 @@
 namespace AcademyReviewExtension\Migration;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
 use Shopware\Core\Framework\Migration\MigrationStep;
 
 class Migration1747312800CreateReviewMediaTable extends MigrationStep
@@ -12,6 +13,9 @@ class Migration1747312800CreateReviewMediaTable extends MigrationStep
         return 1747312800;
     }
 
+    /**
+     * @throws Exception
+     */
     public function update(Connection $connection): void
     {
         // Create review images table
@@ -45,12 +49,5 @@ CREATE TABLE IF NOT EXISTS `academy_review_video` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 SQL;
         $connection->executeStatement($sql);
-    }
-
-    public function updateDestructive(Connection $connection): void
-    {
-        // Drop tables if needed during uninstall
-        $connection->executeStatement('DROP TABLE IF EXISTS `academy_review_video`');
-        $connection->executeStatement('DROP TABLE IF EXISTS `academy_review_image`');
     }
 } 

@@ -22,13 +22,13 @@
         <service id="AcademyReviewExtension\Service\ReviewMediaService">
             <argument type="service" id="academy_review_image.repository"/>
             <argument type="service" id="academy_review_video.repository"/>
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
         </service>
 
         <!-- Review Form Subscriber -->
         <service id="AcademyReviewExtension\Subscriber\ReviewFormSubscriber">
             <argument type="service" id="AcademyReviewExtension\Service\ReviewMediaService"/>
-            <argument type="service" id="media.repository"/>
-            <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
             <argument type="service" id="request_stack"/>
             <tag name="kernel.event_subscriber"/>
         </service>
