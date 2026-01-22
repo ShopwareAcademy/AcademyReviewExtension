@@ -2,7 +2,14 @@
   "name": "academy/review-extension",
   "description": "Extension for product reviews with additional functionality.",
   "type": "shopware-platform-plugin",
+  "version": "1.0.0",
   "license": "MIT",
+  "authors": [
+    {
+      "name": "Shopware Academy",
+      "email": "academy@shopware.com"
+    }
+  ],
   "require": {
     "shopware/core": "*"
   },
