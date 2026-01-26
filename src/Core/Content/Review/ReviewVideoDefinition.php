@@ -13,7 +13,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\MappingEntityDefinition;
 
 class ReviewVideoDefinition extends MappingEntityDefinition
 {
-    public const ENTITY_NAME = 'academy_review_video';
+    public const string ENTITY_NAME = 'academy_review_video';
 
     public function getEntityName(): string
     {
