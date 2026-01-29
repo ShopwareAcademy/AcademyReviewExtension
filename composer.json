@@ -11,7 +11,7 @@
     }
   ],
   "require": {
-    "shopware/core": "*"
+    "shopware/core": "~6.7.0"
   },
   "autoload": {
     "psr-4": {
@@ -23,6 +23,10 @@
     "label": {
       "en-GB": "Academy Review Extension",
       "de-DE": "Academy Review Erweiterung"
+    },
+    "description": {
+      "en-GB": "Extends product reviews with image and video uploads in the storefront.",
+      "de-DE": "Erweitert Produktbewertungen um Bild- und Video-Uploads im Storefront."
     }
   }
 } 
